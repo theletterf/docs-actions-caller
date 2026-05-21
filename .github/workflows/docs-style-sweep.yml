@@ -1,0 +1,20 @@
+name: Docs Style Sweep
+
+on:
+  workflow_dispatch:
+    inputs:
+      docs-root:
+        description: Root directory to sweep
+        default: docs/
+      scope-mode:
+        description: "Scope mode: auto, full, or shard"
+        default: auto
+
+jobs:
+  style-sweep:
+    uses: theletterf/docs-actions/.github/workflows/gh-aw-docs-style-sweep.lock.yml@main
+    with:
+      docs-root: ${{ inputs.docs-root }}
+      scope-mode: ${{ inputs.scope-mode }}
+    secrets:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
